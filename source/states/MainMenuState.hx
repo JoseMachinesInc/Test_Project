@@ -36,6 +36,11 @@ class MainMenuState extends FlxTransitionableState
 
 	var confirmedButton:Bool = false;
 
+	override public function new()
+	{
+		super();
+	}
+
 	override public function create()
 	{
 		super.create();
@@ -118,11 +123,11 @@ class MainMenuState extends FlxTransitionableState
 				default:
 					SwitchState.call(new MainMenuState());
 				case "play":
-					SwitchState.call(new PlayState());
+					// SwitchState.call(new PlayState());
 				case "options":
-					SwitchState.call(new OptionsMenuState());
+					// SwitchState.call(new OptionsMenuState());
 				case "exit":
-					SwitchState.call(new TitleState());
+					// SwitchState.call(new TitleState());
 			}
 		});
 	}
@@ -203,11 +208,14 @@ class MainMenuState extends FlxTransitionableState
 
 		if (Controls.justPressed("back"))
 		{
-			SwitchState.call(new TitleState());
+			// SwitchState.call(new TitleState());
 		}
 
 		if (Controls.justPressed("fullscreen")) {FlxG.fullscreen = !FlxG.fullscreen;}
 
-		if (Controls.justPressed("debug1")) {SwitchState.call(new SecretState());}
+		if (Controls.justPressed("debug1"))
+		{
+			// SwitchState.call(new SecretState());
+		}
 	}
 }

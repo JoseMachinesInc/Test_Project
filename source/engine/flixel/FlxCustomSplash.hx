@@ -2,6 +2,7 @@ package engine.flixel;
 
 import flixel.FlxG;
 import flixel.FlxState;
+import flixel.system.FlxAssets;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
@@ -13,8 +14,9 @@ import openfl.display.Sprite;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
 import openfl.text.TextFormatAlign;
+import states.MainMenuState;
 
-class FlxSplash extends FlxState
+class FlxCustomSplash extends FlxState
 {
 	/**
 	 * @since 4.8.0
@@ -38,7 +40,7 @@ class FlxSplash extends FlxState
 	public function new(nextState:NextState)
 	{
 		super();
-		this.nextState = nextState;
+		this.nextState = MainMenuState.new();
 	}
 	
 	override public function create():Void
